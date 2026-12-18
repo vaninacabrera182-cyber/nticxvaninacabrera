@@ -1,9 +1,148 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NTICx GAME FEST 2026</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
-<header><a href="../" style="color:#bdfde9;text-decoration:none;font-weight:700">← Volver al aula NTICx</a> <strong>ENTORNO DE PRUEBA</strong><span>● TEMPORADA 2026</span></header>
-<main><div class="hero"><div class="eyebrow">MISIÓN: ÚLTIMO DÍA DE CLASES</div><h1>NTICx <em>GAME FEST</em></h1><p>Diez desafíos. Una tabla de posiciones. ¡Desbloqueá las vacaciones!</p><p style="font-size:0.84rem">🧪 Versión de prueba: usar solo cuentas ficticias del proyecto TEST. No ingreses con la contraseña del aula NTICx.</p></div>
-<div id="status" role="status" aria-live="polite">Conectando con tu cuenta...</div>
-<section id="setup" hidden><h2>Conectar proyecto de prueba</h2><label>Project URL<input id="url" placeholder="https://...supabase.co"></label><label>Clave publicable<input id="key" placeholder="sb_publishable_..."></label><button id="connect">Conectar</button></section><section id="login" hidden><h2>Ingresá con la cuenta ficticia</h2><form id="loginForm"><label>Correo<input id="email" type="email" required></label><label>Contraseña<input id="password" type="password" required></label><button>Ingresar</button></form></section><button id="logout" hidden>Cerrar sesión</button><section id="lobby" hidden><h2>Elegí tu competencia</h2><select id="event"></select><button id="enter">Entrar</button></section>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>NTICx GAME FEST 2026</title><meta name="robots" content="noindex,nofollow"><style>:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#090c1b;color:#f4f5ff;--cyan:#5eead4;--purple:#a78bfa}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#322066,transparent 50%)}header,main,footer{max-width:1100px;margin:auto;padding:20px}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header a{color:var(--cyan)}header span,.eyebrow,.live{color:var(--cyan);font-size:.8rem;font-weight:800;letter-spacing:.12em}.hero{padding:22px 0 30px}h1{font-size:clamp(2.5rem,8vw,5rem);line-height:.95;margin:14px 0}em{color:var(--purple);font-style:normal}p,small{color:#b9bedb}section{background:#11172b;border:1px solid #343953;border-radius:20px;padding:18px;margin:12px 0}button,input,select{font:inherit;border-radius:10px;padding:12px;border:1px solid #50577c;color:#fff;background:#202745;max-width:100%}button{cursor:pointer;background:#6947d5;font-weight:700}button:hover{background:#805bf2}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--cyan)}label{display:block;margin:10px 0}label input,label select{display:block;margin-top:5px;width:100%}.personal{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}.personal strong{display:block;font-size:1.5rem;color:var(--cyan)}.layout{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.games button{text-align:left;min-height:90px;background:#202745}.games button small{display:block}.games button:not(:disabled):hover{border-color:var(--cyan)}#choices,#visual{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#visual.tiles{display:grid;grid-template-columns:repeat(4,1fr)}.tiles button{min-height:48px;background:#29334d}.tiles button.target{background:#a78bfa;color:#090c1b}#answerForm{display:flex;gap:8px;flex-wrap:wrap}#answer{flex:1;min-width:110px}#board{padding:0;list-style:none}#board li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px;border-bottom:1px solid #343953;overflow-wrap:anywhere}#board li.me{background:#243d48;border-radius:8px;color:var(--cyan)}#podium{display:flex;gap:8px;align-items:end;justify-content:center;flex-wrap:wrap}.winner{background:#47336f;border-radius:12px;padding:12px;flex:1;text-align:center;overflow-wrap:anywhere}.winner:first-child{background:#6e5420}.projection .hero,.projection .personal,.projection #gamesPanel,.projection #lobby,.projection #join,.projection #teacher,.projection footer{display:none}.projection .layout{display:block}.projection #board{font-size:clamp(1rem,3vw,2rem)}#status{color:var(--cyan);min-height:24px}[hidden]{display:none!important}@media(max-width:720px){.layout{grid-template-columns:1fr}header,main{padding:14px}.games button{min-height:76px}.personal strong{font-size:1.2rem}}
+
+#play{background:var(--cyan);color:#092236;margin:8px 0}#online{background:transparent}
+.practice .layout{display:block}.practice .personal>div:first-child{display:none}
+.practice #visual:not(.tiles){font-size:2rem;letter-spacing:.12em}
+.games button{overflow-wrap:anywhere}#challenge{scroll-margin:12px}
+</style></head><body>
+<header> <strong>JUEGOS NTICx</strong><span>● TEMPORADA 2026</span></header>
+<main><div class="hero"><div class="eyebrow">MISIÓN: ÚLTIMO DÍA DE CLASES</div><h1>NTICx <em>GAME FEST</em></h1><p>Diez desafíos. Una tabla de posiciones. ¡Desbloqueá las vacaciones!</p><div id="access"><button id="play">🎮 Jugar ahora sin cuenta</button><p>Los puntos se guardan solo durante esta partida.</p></div><button id="restart" hidden>Reiniciar partida</button></div>
+<div id="status" role="status" aria-live="polite"></div>
+<section id="login" hidden><h2>Ingresá con la cuenta ficticia</h2><form id="loginForm"><label>Correo<input id="email" type="email" required></label><label>Contraseña<input id="password" type="password" required></label><button>Ingresar</button></form></section><button id="logout" hidden>Cerrar sesión</button><section id="lobby" hidden><h2>Elegí tu competencia</h2><select id="event"></select><button id="enter">Entrar</button></section>
 <section id="teacher" hidden><h2>Panel docente</h2><select id="course"></select><button id="open">Abrir campeonato</button><button id="final">Desbloquear gran final</button><button id="close">Cerrar y mostrar podio</button><button id="project">Modo proyección</button></section>
 <section id="join" hidden><h2>Tu identidad gamer</h2><label>Apodo (3–18 letras, números, guiones)<input id="nick" maxlength="18" placeholder="PixelMaster"></label><label>Avatar<select id="avatar"><option>🚀</option><option>👾</option><option>🤖</option><option>🐉</option><option>⚡</option><option>🦊</option><option>🎮</option><option>🦄</option></select></label><button id="joinBtn">¡A competir!</button></section>
 <div id="arena" hidden><section class="personal"><div><small>TU POSICIÓN</small><strong id="position">—</strong></div><div><small>EXPERIENCIA</small><strong id="xp">0 XP</strong></div><div><small>INSIGNIAS</small><strong id="badges">—</strong></div></section><div class="layout"><section id="gamesPanel"><h2>Elegí un desafío</h2><div id="games" class="games"></div><section id="challenge" hidden><div class="bar"><span id="step"></span><strong id="clock"></strong></div><h2 id="question"></h2><div id="visual"></div><form id="answerForm"><input id="answer" autocomplete="off" maxlength="100" aria-label="Respuesta"><button>Enviar</button></form><div id="choices"></div><p id="feedback" aria-live="polite"></p><button id="next" hidden>Siguiente ronda</button><button id="back">Volver a juegos</button></section></section><section id="ranking"><div class="bar"><h2>🏆 Clasificación</h2><span class="live">● EN VIVO</span></div><label>Ranking<select id="filter"><option value="0">General</option></select></label><div id="podium"></div><ol id="board"></ol><small>Solo apodos. Actualización automática cada 3 segundos.</small></section></div></div>
-</main><footer>NTICx · Vanina Cabrera · Recreativo, sin impacto en las calificaciones.</footer><script src="app.js"></script></body></html>
+</main><footer>NTICx · Vanina Cabrera · Recreativo, sin impacto en las calificaciones.</footer><script>// Cada partida vive en esta pestaña. No se envían datos al servidor.
+const quizzes = {
+  1: [
+    ['La puerta pide el doble de 64.', '128'],
+    ['La llave está en el archivo de imagen. ¿Cuál es?', 'foto.png', 'audio.mp3', 'texto.txt'],
+    ['El candado pide la cantidad de bits de un byte.', '8'],
+    ['La caja pide la tecla para cancelar una acción.', 'Esc', 'Tab', 'Shift'],
+    ['Para salir, invertí el código 2026.', '6202']
+  ],
+  2: [
+    ['¿Qué componente ejecuta instrucciones?', 'CPU', 'Monitor', 'Teclado'],
+    ['¿Qué atajo copia en Windows?', 'Ctrl + C', 'Ctrl + V', 'Ctrl + X'],
+    ['¿Cuál es un navegador?', 'Firefox', 'Excel', 'Windows'],
+    ['¿Qué programa trabaja con celdas?', 'Excel', 'Paint', 'Word'],
+    ['¿Qué memoria pierde sus datos al apagar la PC?', 'RAM', 'SSD', 'ROM']
+  ],
+  4: [
+    ['📧 ✉️', 'Correo electrónico', 'Carpeta', 'Videollamada'],
+    ['☁️ 💾', 'Almacenamiento en la nube', 'Impresora', 'Batería'],
+    ['🦠 🛡️', 'Antivirus', 'Bluetooth', 'Buscador'],
+    ['🔍 🌐', 'Buscador web', 'Papelera', 'Descarga'],
+    ['🎥 💬', 'Videollamada', 'Hoja de cálculo', 'Auriculares']
+  ],
+  5: [
+    ['Con A. Fichero que guardás en una carpeta.', 'archivo'],
+    ['Con B. Sistema que usa ceros y unos.', 'binario'],
+    ['Con C. Lugar donde agrupás archivos.', 'carpeta'],
+    ['Con H. Partes físicas de una computadora.', 'hardware'],
+    ['Con T. Dispositivo con teclas para escribir.', 'teclado']
+  ],
+  6: [
+    ['AND con entradas 1 y 1', '1', '0'],
+    ['OR con entradas 0 y 0', '0', '1'],
+    ['NOT con entrada 1', '0', '1'],
+    ['AND con entradas 1 y 0', '0', '1'],
+    ['XOR con entradas 0 y 1', '1', '0']
+  ],
+  9: [
+    ['Continuá la serie 2, 4, 8, 16, …', '32'],
+    ['Pasá 101 de binario a decimal.', '5'],
+    ['Si A=1, B=2 y C=3, escribí CAB en cifras.', '312'],
+    ['Restá una letra a cada una de QD. ¿Qué queda?', 'PC'],
+    ['Escribí 13 en binario sin ceros iniciales.', '1101']
+  ],
+  10: [
+    ['¿Qué fórmula suma desde A1 hasta A5 en Excel en español?', '=SUMA(A1:A5)', '=SUMA(A1;A5)', '=A1+A5'],
+    ['¿Cuántos valores distintos representan 4 bits?', '16'],
+    ['¿Qué lenguaje estructura una página web?', 'HTML', 'CSS', 'SQL'],
+    ['¿Cuántos bits hay en 16 bytes?', '128'],
+    ['Si A1 vale 4 y B1 vale 3, ¿cuánto da =A1+B1*2?', '10']
+  ]
+};
+function practiceRound(game) {
+  const step = (board.progress[game] || 0) + 1;
+  const round = {game, step, expires:new Date(Date.now() + (game===2 ? 15000 : 45000)).toISOString()};
+  if(game===3){
+    round.question='Memorizá los números y escribilos cuando desaparezcan.';
+    round.solution=round.visual=Array.from({length:step+3},()=>Math.floor(Math.random()*10)).join('');
+  } else if(game===7 || game===8){
+    round.question=game===7?'Tocá el píxel violeta.':'Encontrá el rombo relleno.';
+    round.tiles=Array(16).fill('◇');
+    const pos=Math.floor(Math.random()*16);
+    round.tiles[pos]='◆';
+    round.solution=String(pos);
+  } else {
+    const [question,answer,...others]=quizzes[game][step-1];
+    round.question=question;
+    round.solution=answer;
+    if(others.length){
+      others.splice(Math.floor(Math.random()*(others.length+1)),0,answer);
+      round.options=others;
+    }
+  }
+  return round;
+}
+function practiceAnswer(value){
+  const {game,step,solution,expires}=current;
+  const correct=Date.now()<Date.parse(expires) && value.trim().toLowerCase()===solution.toLowerCase();
+  const xp=correct?100:0;
+  board.progress[game]=step;
+  const me=board.rows[0];
+  me.played++;
+  me.xp+=xp;
+  if(correct) me.hits++;
+  $('status').textContent=me.played===50?'¡Completaste los 10 juegos! Sumaste '+me.xp+' XP.':me.played+' de 50 rondas completadas en este dispositivo.';
+  return {correct,xp};
+}
+function playLocal(){
+  if(practice && !confirm('¿Reiniciar la partida y borrar tus puntos de esta pestaña?')) return;
+  practice=true;
+  clearInterval(clock);
+  current=null;
+  board={joined:true,phase:'practice',progress:{},rows:[{me:true,xp:0,hits:0,played:0}]};
+  for(const id of ['login','ranking','challenge','access']) show(id,false);
+  document.body.classList.add('practice');
+  show('arena');
+  show('restart');
+  $('status').textContent='Elegí un juego. Cada acierto suma 100 XP. Si cerrás o recargás la página, se reinicia la partida.';
+  render();
+  $('arena').scrollIntoView();
+}
+
+'use strict';
+let practice=false,db;
+function connectTest(){ db=window.supabase?.createClient('https://frdlnwsgjuexpljgtrbk.supabase.co','sb_publishable_qiZ_Pze2uUjfaLuuE39ANA_IK_09A_j',{auth:{persistSession:false}}); }
+const $=id=>document.getElementById(id), show=(id,yes=true)=>$(id).hidden=!yes;
+const names=['🔐 Escape Room','⚡ Preguntas relámpago','🧠 Memoria extrema','😀 Adiviná los emojis','🔤 Rosco tecnológico','💣 Desactivá el circuito','🎯 Cazador de píxeles','🔍 Detectá el diferente','🔢 Descifrá el código','👑 Gran final'];
+let eid=null,teacher=false,events=[],board=null,current=null,interval=null,clock=null,submitting=false,loading=false,projection=false;
+const status=s=>$('status').textContent=s;
+async function rpc(name,args={}){const {data,error}=await db.rpc(name,args);if(error)throw Error(error.message);return data}
+function fail(e){status(e.message||String(e))}
+function option(value,label){return new Option(label,value)}
+async function refreshEvents(){const data=await rpc('gf_events');teacher=data.teacher;events=data.events;const selected=$('event').value;$('event').replaceChildren(...events.map(e=>option(e.id,e.course+' · '+({open:'En juego',final:'Gran final',closed:'Finalizado'}[e.phase]))));if(events.some(e=>e.id===selected))$('event').value=selected;const course=$('course').value;$('course').replaceChildren(...data.courses.map(c=>option(c,c)));if(data.courses.includes(course))$('course').value=course;show('teacher',teacher);show('lobby');}
+async function enter(id){if(submitting)throw Error('Esperá el resultado.');if(!id)throw Error('Elegí un campeonato disponible.');$('event').value=id;eid=id;current=null;clearInterval(clock);show('challenge',false);show('arena');await refreshBoard();}
+async function refreshBoard(){if(!eid||loading)return;loading=true;const selected=eid;try{const result=await rpc('gf_board',{p_event:selected});if(selected!==eid)return;board=result;render();}finally{loading=false}}
+function render(){const rows=board.rows,me=rows.find(x=>x.me);$('position').textContent=me?'#'+(rows.findIndex(x=>x.me)+1)+' / '+rows.length:'—';$('xp').textContent=(me?.xp||0)+' XP';$('badges').textContent=me?[me.hits>=1?'⚡ Primer acierto':'',me.hits>=10?'🔥 Imparable':'',me.played>=45?'🏅 Veterano':'',me.xp>=5000?'💎 Leyenda':''].filter(Boolean).join(' ')||'Por desbloquear':'—';show('join',!teacher&&!board.joined&&board.phase==='open');show('gamesPanel',!teacher&&board.joined&&!projection);$('games').replaceChildren(...names.map((name,i)=>{const b=document.createElement('button');b.textContent=name;const small=document.createElement('small');small.textContent=(board.progress[i+1]||0)+'/5 rondas';b.append(small);b.disabled=(board.progress[i+1]||0)>=5||!practice&&(i===9?board.phase!=='final':board.phase!=='open')||!!current;b.onclick=()=>start(i+1).catch(fail);return b}));if(current&&(board.phase==='closed'||(board.phase==='final'&&current.game!==10))){current=null;clearInterval(clock);show('challenge',false)}renderRank();$('final').disabled=board.phase!=='open';$('close').disabled=board.phase==='closed';}
+function renderRank(){if(practice||!board)return;const g=Number($('filter').value);const rows=g?board.game_rows.filter(x=>x.game===g).sort((a,b)=>b.xp-a.xp||a.nickname.localeCompare(b.nickname)):board.rows;$('board').replaceChildren(...rows.map((p,i)=>{const li=document.createElement('li');if(p.me)li.className='me';const l=document.createElement('span');l.textContent=(i+1)+'. '+p.avatar+' '+p.nickname+(p.me?' (vos)':'');const r=document.createElement('strong');r.textContent=p.xp+' XP';li.append(l,r);return li}));$('podium').replaceChildren();if(board.phase==='closed'&&!g){rows.slice(0,3).forEach((p,i)=>{const d=document.createElement('div');d.className='winner';d.textContent=['🥇','🥈','🥉'][i]+' '+p.avatar+' '+p.nickname+' · '+p.xp+' XP';$('podium').append(d)})}}
+async function start(game){if(current||submitting)return;submitting=true;try{current=practice?practiceRound(game):await rpc('gf_start',{p_event:eid,p_game:game});drawChallenge();render();$('challenge').scrollIntoView();}finally{submitting=false}}
+function drawChallenge(){const r=current;show('challenge');$('step').textContent=names[r.game-1]+' · '+r.step+'/5';$('question').textContent=r.question;$('feedback').textContent='';$('answer').value='';$('choices').replaceChildren();$('visual').replaceChildren();$('visual').className='';show('next',false);show('answerForm',!r.options&&![7,8].includes(r.game));if(r.options){r.options.forEach(v=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>submit(v);$('choices').append(b)})}if(r.game===3){$('visual').textContent=r.visual;show('answerForm',false);setTimeout(()=>{if(current===r&&$('next').hidden){$('visual').textContent='••••';show('answerForm',true)}},3000)}if([7,8].includes(r.game)){$('visual').className='tiles';for(let i=0;i<16;i++){const b=document.createElement('button');b.textContent=r.game===8?(r.tiles[i]==='◆'?'◆':'◇'):' ';b.setAttribute('aria-label','Casilla '+(i+1));if(r.game===7&&r.tiles[i]==='◆')b.className='target';b.onclick=()=>submit(String(i));$('visual').append(b)}}clearInterval(clock);const tick=()=>{if(current!==r)return;const seconds=Math.max(0,Math.ceil((Date.parse(r.expires)-Date.now())/1000));$('clock').textContent=seconds+' s';if(!seconds)submit('')};clock=setInterval(tick,200);tick()}
+async function submit(value){if(!current||submitting||!$('next').hidden)return;submitting=true;clearInterval(clock);try{const result=practice?practiceAnswer(value):await rpc('gf_answer',{p_round:current.id,p_answer:value});$('feedback').textContent=result.correct?'¡Excelente! +'+result.xp+' XP':'Ronda terminada · 0 XP';show('answerForm',false);$('visual').replaceChildren();$('choices').replaceChildren();show('next');if(practice)render();else await refreshBoard()}catch(e){fail(e);$('feedback').textContent='No se pudo registrar. Reintentá enviando la respuesta.'}finally{submitting=false}}
+$('answerForm').onsubmit=e=>{e.preventDefault();submit($('answer').value)};$('next').onclick=()=>{const game=current?.game;current=null;show('challenge',false);$('games').scrollIntoView();if(game&&(board.progress[game]||0)<5)start(game).catch(fail);else render()};$('back').onclick=()=>{if(current&&$('next').hidden){submit('');return}current=null;clearInterval(clock);show('challenge',false);render();$('games').scrollIntoView()};
+$('enter').onclick=()=>enter($('event').value).catch(fail);$('joinBtn').onclick=async()=>{try{await rpc('gf_join',{p_event:eid,p_nick:$('nick').value.trim(),p_avatar:$('avatar').value});await refreshBoard()}catch(e){fail(e)}};
+async function control(action){try{const id=await rpc('gf_control',{p_course:$('course').value,p_action:action,p_event:eid});await refreshEvents();await enter(id);status('Campeonato actualizado.')}catch(e){fail(e)}}
+$('open').onclick=()=>control('open');$('final').onclick=()=>{if(eid&&confirm('¿Abrir la gran final? Se cierran los nueve juegos anteriores.'))control('final')};$('close').onclick=()=>{if(eid&&confirm('¿Cerrar el campeonato definitivamente?'))control('closed')};$('project').onclick=()=>{if(eid){projection=true;document.body.classList.add('projection');const b=document.createElement('button');b.textContent='Salir de proyección';b.onclick=()=>{projection=false;document.body.classList.remove('projection');b.remove();render()};document.querySelector('header').append(b);render()}};
+names.forEach((n,i)=>$('filter').append(option(i+1,n)));$('filter').onchange=renderRank;
+async function boot(){try{clearInterval(interval);const {data,error}=await db.auth.getSession();if(error||!data.session){show('login');return;}show('login',false);show('logout');await refreshEvents();status(events.length?'Elegí tu campeonato.':teacher?'Abrí una competencia para tu curso.':'Esperá a que tu docente habilite el campeonato.');if(events.length)await enter(events[0].id);interval=setInterval(()=>{refreshEvents().then(()=>eid?refreshBoard():(!teacher&&events.length?enter(events[0].id):null)).catch(fail)},3000);db.auth.onAuthStateChange((event,session)=>{if(!session){clearInterval(interval);clearInterval(clock);show('arena',false);show('teacher',false);show('lobby',false);show('join',false);status('Sesión cerrada. Volvé al aula.')}})}catch(e){fail(e)}}
+
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('play').disabled=true;try{const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});$('password').value='';if(error)throw Error(error.code==='invalid_credentials'?'Cuenta de prueba incorrecta. Para jugar sin cuenta, elegí Jugar ahora.':error.message);show('access',false);await boot()}catch(e){fail(e)}finally{$('play').disabled=false}};
+$('logout').onclick=async()=>{await db.auth.signOut();clearInterval(interval);clearInterval(clock);location.reload()};
+
+
+$('play').onclick=playLocal;
+$('restart').onclick=playLocal;
+</script></body></html>
